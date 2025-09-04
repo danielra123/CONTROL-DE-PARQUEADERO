@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Parqueadero</title>
+    <link rel="stylesheet" href="styles.css">
+    
+   
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Control de Parqueadero</h1>
+            <p>Sistema de gestión de vehículos con tarifas</p>
+        </div>
+
+        <div class="rates-info">
+            <span>🚗 Carro: $3,500/hora o fracción</span>
+            <span>🏍️ Moto: $2,100/hora o fracción</span>
+    
+            </span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalVehicles">0</div>
+                <div class="stat-label">Total Vehículos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCars">0</div>
+                <div class="stat-label">Carros</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalMotos">0</div>
+                <div class="stat-label">Motos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="availableSpaces">50</div>
+                <div class="stat-label">Espacios Libres</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="dailyEarnings">$0</div>
+                <div class="stat-label">Ingresos del Día</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 class="section-title">Registrar Vehículo</h2>
+                
+                <div id="messageContainer"></div>
+
+                <form id="vehicleForm">
+                    <div class="form-group">
+                        <label for="vehicleType">Tipo de Vehículo</label>
+                        <select id="vehicleType" required>
+                            <option value="">Seleccione tipo</option>
+                            <option value="carro">🚗 Carro ($3,500/hora)</option>
+                            <option value="moto">🏍️ Moto ($2,100/hora)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plateNumber">Placa</label>
+                        <input 
+                            type="text" 
+                            id="plateNumber" 
+                            class="plate-input"
+                            placeholder="Ingrese la placa"
+                            maxlength="6"
+                            required
+                        >
+                        <small id="plateHelper" style="color: #666; font-size: 0.8rem; margin-top: 5px; display: block;"></small>
+                    </div>
+
+                    <button type="submit" class="btn">🔍 Registrar Entrada</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('active')">Vehículos Activos</button>
+                    <button class="tab" onclick="switchTab('history')">Historial Diario</button>
+                    <button class="tab" onclick="switchTab('monthly')">Historial Mensual</button>
+                </div>
+
+                <div id="activeTab" class="tab-content active">
+                    <div class="vehicle-list" id="vehicleList">
+                        <div class="empty-state">
+                            No hay vehículos en el parqueadero
+                        </div>
+                    </div>
+                </div>
+
+               <div id="historyTab" class="tab-content">
+    <div class="vehicle-list" id="historyList">
+        <div class="empty-state">
+            No hay registros del día de hoy
+        </div>
+    </div>
+</div>
+
+<div id="monthlyTab" class="tab-content">
+    <div class="vehicle-list" id="monthlyList">
+        <div class="empty-state">No hay registros del mes actual</div>
+    </div>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de salida -->
+    <div class="exit-modal" id="exitModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Registrar Salida</h3>
+            <div id="exitDetails"></div>
+            <div class="cost-breakdown" id="costBreakdown"></div>
+            <div class="modal-buttons">
+                <button class="btn btn-confirm" onclick="parking.confirmExit()">Confirmar Salida</button>
+                <button class="btn btn-cancel" onclick="parking.closeExitModal()">Cancelar</button>
+                
+            </div>
+        </div>
+    </div>
+
+ <script src="js/ParkingSystem.js"></script>
+
+</body>
+</html>
